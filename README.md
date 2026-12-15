@@ -23,3 +23,116 @@ Create a class annotated with @RestController.
 Define one or more HTTP request handler methods using @GetMapping, @PostMapping, etc.
 
 Write Endpoint Methods:
+
+Inside the controller, define a simple method for handling GET requests (e.g., return “Hello World” when /hello is accessed).
+
+Run the Application:
+
+Run the application using your IDE or via the command line (mvn spring-boot:run or ./mvnw spring-boot:run).
+
+Test the Endpoint:
+
+Open a web browser or use Postman to visit:
+http://localhost:8080/hello
+
+You should see the output (e.g., "Hello World").
+
+Stop the Server:
+
+Stop the Spring Boot server once testing is complete.
+
+
+## Program 
+
+simple-web-server/
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com.example.demo/
+│       │       ├── DemoApplication.java
+│       │       └── HelloController.java
+│       └── resources/
+│           └── application.properties
+├── pom.xml
+
+ ### Pom.xml
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>simple-web-server</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>Simple Web Server</name>
+    <description>Demo project for Spring Boot Web Server</description>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.1.2</version>
+        <relativePath/>
+    </parent>
+
+    <dependencies>
+        <!-- Spring Boot Web -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+
+### DemoApplication.java
+
+package com.example.demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class DemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+}
+
+
+### HelloController.java
+package com.example.demo;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class HelloController {
+
+    @GetMapping("/hello")
+    public String sayHello() {
+        return "Hello, Spring Boot!";
+    }
+}
+
+
+### application.properties:
+
+ server.port=8081
+
+## Output:
+<img width="1917" height="1020" alt="image" src="https://github.com/user-attachments/assets/eabbfd30-0e82-431c-b6de-1e59cb1217e7" />
+<img width="1917" height="1016" alt="image" src="https://github.com/user-attachments/assets/217a9881-29dd-4220-9c53-5ad6704ff6da" />
+
+## Result:
+Thus, a simple web server was successfully developed using Spring Boot in IntelliJ IDEA. The application successfully handled a GET request through the /hello REST endpoint and returned the response "Hello, Spring Boot!".
+
